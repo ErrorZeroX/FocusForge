@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: #0B1120;
+  --color-bg-secondary: #111827;
+  --color-bg-card: #1E293B;
+  --color-border-custom: #334155;
+  --color-primary-accent: #8B5CF6;
+  --color-secondary-accent: #06B6D4;
+  --color-success-accent: #10B981;
+  --color-warning-accent: #F59E0B;
+  --color-text-main: #E5E7EB;
+  --color-text-muted: #94A3B8;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: #0B1120;
+  color: #E5E7EB;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+/* Ambient glow and subtle styling */
+.neon-glow-purple {
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+}
+.neon-glow-cyan {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+}
+.neon-text-purple {
+  text-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+.neon-text-cyan {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+}
+
+/* LED blinking keyframes */
+@keyframes led-blink-fast {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes led-blink-slow {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+.led-fast {
+  animation: led-blink-fast 1s infinite;
+}
+.led-slow {
+  animation: led-blink-slow 2s infinite;
+}
+
+/* Cyberpunk Holographic Glitch Animations */
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); filter: hue-rotate(0deg); }
+  10% { transform: skew(-1deg); filter: contrast(1.1); }
+  25% { transform: skew(1.5deg) translate(-1px, 1px); filter: hue-rotate(15deg); }
+  45% { transform: skew(-0.5deg); }
+  60% { transform: skew(1deg) translate(1px, -1px); filter: brightness(1.2); }
+  75% { transform: skew(-1.5deg); }
+  90% { transform: skew(0.5deg); }
+  100% { transform: skew(0deg); filter: hue-rotate(0deg); }
+}
+
+.hover-glitch:hover {
+  animation: glitch-skew 0.4s steps(2) infinite;
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.4));
+}
+
